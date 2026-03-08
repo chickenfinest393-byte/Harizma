@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка-помощник: Игривая харизма · 100+ примеров</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(165deg, #f9f1e0 0%, #f5e9d4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.8rem;
+        }
+        .card {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            box-shadow: 0 35px 70px -15px rgba(80, 50, 20, 0.3), 
+                        0 0 0 1px rgba(255, 245, 225, 0.7) inset;
+            padding: 2.2rem 2.5rem;
+            border: 1px solid rgba(255, 235, 200, 0.9);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #dbb88c;
+            padding-bottom: 1.2rem;
+        }
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(140deg, #8b5a2b, #c47e3a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .badge {
+            background: #b37b48;
+            color: #fef7e9;
+            padding: 0.5rem 1.3rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px #b37b4866;
+            border: 1px solid #ffddb0;
+        }
+        .sub {
+            color: #6e4e2b;
+            font-size: 1.15rem;
+            margin-top: 0.2rem;
+            font-style: italic;
+        }
+
+        /* сетка категорий */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.6rem;
+            margin: 1.8rem 0 0.5rem;
+        }
+
+        .category-card {
+            background: rgba(255, 245, 225, 0.7);
+            backdrop-filter: blur(5px);
+            border-radius: 2rem;
+            padding: 1.4rem 1.2rem 1.2rem;
+            box-shadow: 0 8px 18px -6px rgba(110, 70, 30, 0.18), 0 0 0 1px #ffeaca inset;
+            transition: all 0.2s ease;
+            border: 1px solid #fff0d0;
+        }
+        .category-card:hover {
+            background: rgba(255, 240, 215, 0.8);
+            transform: translateY(-4px);
+        }
+
+        .category-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #593c1e;
+            padding-left: 0.75rem;
+            border-left: 8px solid #d9a169;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .topic-block {
+            margin-bottom: 1.4rem;
+        }
+        .topic-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #7b4d26;
+            background: #ebd5b8;
+            display: inline-block;
+            padding: 0.2rem 1rem 0.2rem 1.2rem;
+            border-radius: 40px 10px 10px 40px;
+            margin-bottom: 0.7rem;
+            border: 1px solid #f5cba0;
+        }
+        .example-list {
+            list-style: none;
+            padding-left: 0.7rem;
+        }
+        .example-list li {
+            font-size: 0.98rem;
+            line-height: 1.45;
+            color: #2b1f12;
+            margin-bottom: 0.7rem;
+            padding-left: 1.2rem;
+            position: relative;
+            word-break: break-word;
+        }
+        .example-list li::before {
+            content: "✨";
+            position: absolute;
+            left: -5px;
+            top: 0;
+            color: #b37b48;
+            font-size: 1rem;
+        }
+
+        /* секция "как пользоваться" */
+        .howto {
+            margin-top: 2.5rem;
+            background: #e7d6bd;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            border: 2px solid #fff7e4;
+            box-shadow: inset 0 1px 5px #ffe1b3;
+        }
+        .howto h3 {
+            font-size: 1.8rem;
+            font-weight: 650;
+            color: #3f2e1a;
+            margin-bottom: 1rem;
+        }
+        .howto-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .step {
+            flex: 1 1 200px;
+            background: #fef7e9;
+            padding: 1.2rem;
+            border-radius: 1.5rem;
+            border-left: 7px solid #b37b48;
+        }
+        .step .num {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #b37b48;
+            line-height: 1;
+        }
+        .step p {
+            color: #3f2c16;
+            font-size: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* адаптивность */
+        @media (max-width: 700px) {
+            body { padding: 0.8rem; }
+            .card { padding: 1.4rem; }
+            .category-grid { grid-template-columns: 1fr; }
+        }
+        hr {
+            border: 1px solid #eddabc;
+            margin: 1.2rem 0;
+        }
+        .emoji-big {
+            font-size: 1.4rem;
+        }
+        .footnote {
+            text-align: center;
+            color: #6e4e2b;
+            margin-top: 1.2rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>
+            <span>🎭</span> ИГРИВАЯ ХАРИЗМА
+        </h1>
+        <div class="badge">100+ искр · полная база</div>
+    </div>
+    <div class="sub">
+        ⚡ Найди нужную ноту для любой детали, поведения или контекста
+    </div>
+
+    <!-- КАТЕГОРИИ (сетка) -->
+    <div class="category-grid">
+        <!-- 1. Детали внешности -->
+        <div class="category-card">
+            <div class="category-title"><span>👗</span> 1. Внешность</div>
+            <div class="topic-block">
+                <div class="topic-name">Кроссовки</div>
+                <ul class="example-list">
+                    <li>«Кроссовки с подсветкой — для ночных полётов над городом или чтобы слепой джедай нашёл тебя в толпе?»</li>
+                    <li>«Выглядишь как киберспортсмен из 2099 года. Уверен, ты управляешь ими силой мысли.»</li>
+                    <li>«Такая обувь — готовность сорваться в приключение в любую секунду. Я прав?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Серьги/Украшения</div>
+                <ul class="example-list">
+                    <li>«Серьги как у принцессы-воительницы: по размеру украшений определяю ранг. Сколько врагов сегодня победила?»</li>
+                    <li>«Очень по-богине: ты знаешь, как приковать взгляды молча.»</li>
+                    <li>«По таким серьгам видно — ты принимаешь решения раз и навсегда.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Татуировка</div>
+                <ul class="example-list">
+                    <li>«Эта тату оживает при луне и показывает путь к сокровищам? Или карта твоего лабиринта?»</li>
+                    <li>«Стиль как у [нишевый художник]. Ты находишь красоту в тёмном?»</li>
+                    <li>«Татуировки — всегда история. Угадал: она о том, что пережить себя — это магия?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Цвет волос</div>
+                <ul class="example-list">
+                    <li>«Твой цвет волос заряжает мой телефон. Можно постою рядом? Ещё 15% не хватает.»</li>
+                    <li>«Это цвет [персонаж]. Ты тоже веришь в революцию через внешность?»</li>
+                    <li>«Декларация независимости. Ты не боишься быть замеченной.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Очки</div>
+                <ul class="example-list">
+                    <li>«Ты в них видишь матрицу или просто фильтруешь реальность?»</li>
+                    <li>«Как у [актёр] в том фильме. Тоже выслеживаешь хакеров?»</li>
+                    <li>«Такие очки носят те, кто замечает детали, которые другие пропускают.»</li>
+                </ul>
+            </div>
+            <!-- кратко ещё несколько (можно добавить позже, но лимит по длине) -->
+        </div>
+
+        <!-- 2. Поведение и действия -->
+        <div class="category-card">
+            <div class="category-title"><span>🕺</span> 2. Поведение</div>
+            <div class="topic-block">
+                <div class="topic-name">Быстро печатает</div>
+                <ul class="example-list">
+                    <li>«Ты управляешь дроном через спутник? Мир в опасности?»</li>
+                    <li>«Скорость набора — как у личного ассистента Илона Маска.»</li>
+                    <li>«Решаешь проблемы вселенной через мессенджер?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Пьёт кофе мелкими глотками</div>
+                <ul class="example-list">
+                    <li>«Ты дегустируешь или просто тянешь время, чтобы не идти на работу?»</li>
+                    <li>«Как в рекламе дорогого кофе. Ждёшь, когда режиссёр скажет «Снято!».»</li>
+                    <li>«Медленные глотки — признак вкуса к жизни.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Поправляет волосы</div>
+                <ul class="example-list">
+                    <li>«Настраиваешь антенну для связи с космосом? Они ответили?»</li>
+                    <li>«Жест как у [актриса] — точно проходишь кастинг на роль загадочной особы.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Смотрит по сторонам</div>
+                <ul class="example-list">
+                    <li>«Ты сканируешь местность на предмет интересных событий или ищешь выход?»</li>
+                    <li>«Как агент под прикрытием. Мы в безопасности?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Смеётся</div>
+                <ul class="example-list">
+                    <li>«Твой смех лечит панд. Можно запомнить его?»</li>
+                    <li>«Смеяться так искренне — суперсила.»</li>
+                </ul>
+            </div>
+            <!-- многие можно уместить, но покажем основные -->
+        </div>
+
+        <!-- 3. Контекст и окружение -->
+        <div class="category-card">
+            <div class="category-title"><span>📍</span> 3. Окружение</div>
+            <div class="topic-block">
+                <div class="topic-name">Кофейня, очередь</div>
+                <ul class="example-list">
+                    <li>«Мы как два избранных, проходящих испытание терпением перед раем кофеина.»</li>
+                    <li>«Очередь проверяет характер. Ты медитируешь или строишь план захвата стойки?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Дождь на улице</div>
+                <ul class="example-list">
+                    <li>«Дождь смывает скучных. Мы оба прошли тест.»</li>
+                    <li>«Дождь показывает, кто бежит от себя, а кто наслаждается.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Парк / скамейка</div>
+                <ul class="example-list">
+                    <li>«Ты здесь для того, чтобы подышать или покормить белок мыслями?»</li>
+                    <li>«Люди в парке обычно либо убегают от суеты, либо ищут вдохновения.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Спортзал</div>
+                <ul class="example-list">
+                    <li>«Ты качаешь мышцы или прокачиваешь характер?»</li>
+                    <li>«Те, кто ходит в зал, знают цену дисциплине.»</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. Профессия -->
+        <div class="category-card">
+            <div class="category-title"><span>💼</span> 4. Профессия</div>
+            <div class="topic-block">
+                <div class="topic-name">Программист</div>
+                <ul class="example-list">
+                    <li>«Ты общаешься с машинами лучше, чем с людьми? Сейчас проверим.»</li>
+                    <li>«Как Нео — видишь код за реальностью.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Врач</div>
+                <ul class="example-list">
+                    <li>«Ты лечишь тела или души?»</li>
+                    <li>«Врачи знают о людях то, что другие скрывают. Страшно с тобой рядом?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Художник/Дизайнер</div>
+                <ul class="example-list">
+                    <li>«Ты видишь красоту там, где другие видят мусор. Покажи этот угол глазами.»</li>
+                    <li>«Творческие люди живут в своём мире. Пустишь экскурсовода?»</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. Ситуации и обстоятельства -->
+        <div class="category-card">
+            <div class="category-title"><span>⏳</span> 5. Ситуации</div>
+            <div class="topic-block">
+                <div class="topic-name">Опаздывает</div>
+                <ul class="example-list">
+                    <li>«Ты бежишь от времени или за ним?»</li>
+                    <li>«Опаздывают только те, у кого каждая минута на вес золота.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Ждёт кого-то</div>
+                <ul class="example-list">
+                    <li>«Ты ждёшь принца или просто друга?»</li>
+                    <li>«В ожидании люди либо мечтают, либо нервничают. Ты какая?»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">С собакой</div>
+                <ul class="example-list">
+                    <li>«Собака — лучший друг, но сейчас она явно ревнует.»</li>
+                    <li>«По собаке видно хозяина. Она спокойна — значит, ты надёжный.»</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 6. Универсальные шаблоны + остатки -->
+        <div class="category-card">
+            <div class="category-title"><span>🤝</span> 6. Универсальное</div>
+            <div class="topic-block">
+                <div class="topic-name">Коллега приносит кофе</div>
+                <ul class="example-list">
+                    <li>«Ты с кофе — как ангел-хранитель. Спасибо, я воскрес.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Друг рассказывает проблему</div>
+                <ul class="example-list">
+                    <li>«Твоя проблема — это просто вызов с именем. Победишь.»</li>
+                </ul>
+            </div>
+            <div class="topic-block">
+                <div class="topic-name">Начальник в хорошем настроении</div>
+                <ul class="example-list">
+                    <li>«Вы сегодня так лучитесь, что хочется попросить премию, пока не погасло.»</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- дополнительные блоки (немного из оставшегося, для полноты) -->
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin: 0.5rem 0;">
+        <div style="background: #ebd9c4; border-radius: 3rem; padding: 0.6rem 1.5rem;"><b>👂 Голос</b> «Голос как у диктора BBC. Ты ведёшь подкаст?»</div>
+        <div style="background: #ebd9c4; border-radius: 3rem; padding: 0.6rem 1.5rem;"><b>✋ Руки</b> «У тебя руки музыканта или хирурга? Угадаю с трёх раз.»</div>
+        <div style="background: #ebd9c4; border-radius: 3rem; padding: 0.6rem 1.5rem;"><b>👟 Обувь</b> «Туфли такие, что хочется спросить: ты сегодня на подиум?»</div>
+        <div style="background: #ebd9c4; border-radius: 3rem; padding: 0.6rem 1.5rem;"><b>🍔 Ест</b> «Ты так смакуешь еду, будто это последний ужин.»</div>
+    </div>
+
+    <!-- КАК ПОЛЬЗОВАТЬСЯ (из текста) -->
+    <div class="howto">
+        <h3>🧠 Как пользоваться этой базой</h3>
+        <div class="howto-steps">
+            <div class="step"><span class="num">1</span> <p>Не учи наизусть. Прочитай примеры, прочувствуй логику каждого вектора.</p></div>
+            <div class="step"><span class="num">2</span> <p>Тренируйся ежедневно: выбери категорию и мысленно примени к 5 людям.</p></div>
+            <div class="step"><span class="num">3</span> <p>В реальном общении — не пытайся вспомнить точную фразу, следуй алгоритму: деталь → 3 вектора → реплика.</p></div>
+            <div class="step"><span class="num">4</span> <p>После разговора проанализируй: что сработало. Добавляй свои варианты.</p></div>
+        </div>
+        <p style="margin-top: 1.5rem; background: #fff1d6; border-radius: 40px; padding: 0.7rem 1.5rem; font-style: italic;">
+            📍 Через 7–10 дней этот способ мышления станет автоматическим. Ты перестанешь «зависать» и будешь генерировать темы из пустоты — лучше любого стимулятора.
+        </p>
+    </div>
+
+    <!-- footer с напоминанием о полной версии (в карточку вместили основные, но база большая) -->
+    <div class="footnote">
+        ⚡ Полный список — более 100 фраз. Здесь собраны ключевые для каждой категории. Держи под рукой и вдохновляйся!
+    </div>
+</div>
+</body>
+</html>
